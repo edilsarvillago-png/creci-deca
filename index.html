@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Interactiva: Crecimiento y Decaimiento Desinhibido | Colegio Montano</title>
+  <!-- KaTeX para renderizado matemático de alta precisión -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}] });"></script>
+  <style>
+    :root {
+      --azul-principal: #1269A8;
+      --amarillo-brillante: #F7D615;
+      --verde-grisaceo: #54887D;
+      --azul-claro: #88B5C7;
+      --verde-oliva: #A6B046;
+      --blanco-suave: #F2F5E9;
+      --texto-oscuro: #1E293B;
+      --texto-suave: #475569;
+      --blanco: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--blanco-suave);
+      color: var(--texto-oscuro);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    /* Marco Principal de la Pizarra Digital */
+    .pizarra-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      background-color: var(--blanco);
+      border: 3px solid var(--amarillo-brillante);
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(18, 105, 168, 0.14);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Encabezado Institucional */
+    .pizarra-header {
+      background: linear-gradient(135deg, var(--azul-principal) 0%, #0d5082 100%);
+      color: var(--blanco);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 4px solid var(--amarillo-brillante);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-institucional {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      background-color: var(--blanco);
+      border-radius: 10px;
+      padding: 4px;
+      border: 2px solid var(--amarillo-brillante);
+    }
+
+    .header-titles h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      margin-bottom: 4px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    .badge-grado {
+      background-color: var(--verde-oliva);
+      color: var(--blanco);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    .badge-area {
+      background-color: rgba(255, 255, 255, 0.16);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    /* Botón de Pantalla Completa */
+    .btn-fullscreen {
+      background-color: var(--amarillo-brillante);
+      color: #0f2942;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-fullscreen:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.24);
+    }
+
+    /* Navegación por Pestañas */
+    .tabs-nav {
+      display: flex;
+      background-color: var(--blanco-suave);
+      border-bottom: 2px solid var(--azul-claro);
+      overflow-x: auto;
+      padding: 8px 16px 0 16px;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background-color: transparent;
+      color: var(--azul-principal);
+      border: 2px solid transparent;
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      padding: 11px 20px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: rgba(136, 181, 199, 0.25);
+    }
+
+    .tab-btn.active {
+      background-color: var(--azul-principal);
+      color: var(--blanco);
+      border-color: var(--azul-principal);
+    }
+
+    /* Contenedor de Secciones */
+    .tab-content-area {
+      padding: 24px;
+      background-color: var(--blanco);
+      min-height: 520px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tipografía y Tarjetas de Contenido */
+    .section-title {
+      color: var(--azul-principal);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--amarillo-brillante);
+    }
+
+    .section-intro {
+      color: var(--texto-suave);
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background-color: var(--blanco);
+      border: 1.5px solid var(--verde-grisaceo);
+      border-left: 6px solid var(--verde-grisaceo);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(84, 136, 125, 0.08);
+    }
+
+    .card h3 {
+      color: var(--verde-grisaceo);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .formula-box {
+      background: linear-gradient(135deg, var(--blanco-suave) 0%, #e6eed8 100%);
+      border: 2px solid var(--verde-oliva);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+      text-align: center;
+      font-size: 1.08rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .tabla-parametros {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.94rem;
+    }
+
+    .tabla-parametros th {
+      background-color: var(--azul-principal);
+      color: var(--blanco);
+      text-align: left;
+      padding: 10px 12px;
+    }
+
+    .tabla-parametros td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .tabla-parametros tr:nth-child(even) {
+      background-color: var(--blanco-suave);
+    }
+
+    /* Etiquetas de Nivel */
+    .nivel-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 24px 0 12px 0;
+    }
+
+    .nivel-tag {
+      background-color: var(--verde-oliva);
+      color: var(--blanco);
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .nivel-tag.intermedio {
+      background-color: var(--verde-grisaceo);
+    }
+
+    .nivel-tag.avanzado {
+      background-color: var(--azul-principal);
+    }
+
+    /* Tarjetas de Ejemplos, Ejercicios y Evaluación */
+    .item-card {
+      background-color: rgba(136, 181, 199, 0.16);
+      border: 1.5px solid var(--azul-claro);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+
+    .item-enunciado {
+      font-weight: 600;
+      color: var(--texto-oscuro);
+      margin-bottom: 12px;
+    }
+
+    .item-numero {
+      display: inline-block;
+      background-color: var(--azul-principal);
+      color: var(--blanco);
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-right: 8px;
+      font-size: 0.85rem;
+    }
+
+    .btn-solucion {
+      background-color: var(--azul-principal);
+      color: var(--blanco);
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-solucion:hover {
+      background-color: #0d5082;
+    }
+
+    .solucion-box {
+      display: none;
+      margin-top: 12px;
+      background-color: var(--blanco);
+      border-left: 4px solid var(--verde-oliva);
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      box-shadow: inset 0 0 0 1px rgba(166, 176, 70, 0.4);
+    }
+
+    .solucion-box.visible {
+      display: block;
+    }
+
+    .solucion-box p {
+      margin-bottom: 6px;
+    }
+
+    .resultado-final {
+      display: inline-block;
+      margin-top: 6px;
+      background-color: var(--blanco-suave);
+      border: 1px solid var(--verde-oliva);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: var(--azul-principal);
+    }
+
+    /* Tarjetas de Reflexión */
+    .reflexion-card {
+      background-color: var(--blanco-suave);
+      border: 1.5px solid var(--verde-grisaceo);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .reflexion-card h4 {
+      color: var(--azul-principal);
+      margin-bottom: 8px;
+      font-size: 1.02rem;
+    }
+
+    .pista-reflexion {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--verde-grisaceo);
+      font-style: italic;
+    }
+
+    /* Pie de navegación entre pestañas */
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background-color: var(--blanco-suave);
+      border-top: 1.5px solid var(--azul-claro);
+    }
+
+    .btn-nav-step {
+      background-color: var(--verde-grisaceo);
+      color: var(--blanco);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-nav-step:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .progreso-texto {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--azul-principal);
+    }
+
+    /* Ajustes para modo pantalla completa */
+    .pizarra-container:fullscreen {
+      max-width: 100%;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pizarra-container" id="pizarra">
+    <!-- Encabezado Institucional -->
+    <header class="pizarra-header">
+      <div class="header-brand">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s"
+          alt="Logo Colegio Montano"
+          class="logo-institucional"
+        />
+        <div class="header-titles">
+          <h1>Guía de Estudio Interactiva: Crecimiento y Decaimiento Desinhibido</h1>
+          <div class="header-meta">
+            <span class="badge-grado">Quinto Bachillerato</span>
+            <span class="badge-area">Matemática &bull; Modelado Exponencial</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn-fullscreen" id="btnFullscreen" type="button" onclick="togglePantallaCompleta()">
+        &#x26F6; Pantalla completa
+      </button>
+    </header>
+
+    <!-- Navegación Horizontal por Pestañas -->
+    <nav class="tabs-nav" role="tablist" aria-label="Secciones de la guía">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="teoria">1. Teoría</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ejemplos">2. Ejemplos</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="ejercicios">3. Ejercicios</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="reflexion">4. Reflexión</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="evaluacion">5. Evaluación</button>
+    </nav>
+
+    <!-- Área de Contenido -->
+    <main class="tab-content-area">
+
+      <!-- ==================== PESTAÑA 1: TEORÍA ==================== -->
+      <section id="teoria" class="tab-panel active" role="tabpanel">
+        <h2 class="section-title">Fundamentos del Crecimiento y Decaimiento Desinhibido</h2>
+        <p class="section-intro">
+          Un fenómeno sigue un modelo de <strong>crecimiento o decaimiento desinhibido</strong> cuando su razón de cambio instantánea es directamente proporcional a la cantidad presente en ese instante, sin restricciones externas ni límites de capacidad.
+        </p>
+
+        <div class="card">
+          <h3>1. Modelo Matemático General</h3>
+          <p>
+            Si $A(t)$ representa la cantidad de una magnitud en el instante $t$, la ecuación que gobierna su comportamiento continuo es:
+          </p>
+          <div class="formula-box">
+            $$A(t) = A_0 e^{kt}$$
+          </div>
+          <table class="tabla-parametros">
+            <thead>
+              <tr>
+                <th>Símbolo</th>
+                <th>Significado</th>
+                <th>Interpretación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$A(t)$</td>
+                <td>Cantidad final</td>
+                <td>Valor de la población, masa o capital transcurrido un tiempo $t$.</td>
+              </tr>
+              <tr>
+                <td>$A_0$</td>
+                <td>Cantidad inicial</td>
+                <td>Valor exacto cuando $t = 0$, es decir, $A(0) = A_0 &gt; 0$.</td>
+              </tr>
+              <tr>
+                <td>$e$</td>
+                <td>Número de Euler</td>
+                <td>Constante irracional base de los logaritmos naturales ($e \approx 2.71828$).</td>
+              </tr>
+              <tr>
+                <td>$k$</td>
+                <td>Constante de proporcionalidad</td>
+                <td>Tasa continua de crecimiento ($k &gt; 0$) o de decaimiento ($k &lt; 0$).</td>
+              </tr>
+              <tr>
+                <td>$t$</td>
+                <td>Tiempo transcurrido</td>
+                <td>Debe mantener unidades coherentes con $k$ (segundos, horas, años, etc.).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>2. Crecimiento Desinhibido ($k &gt; 0$)</h3>
+            <p>
+              Ocurre cuando la cantidad aumenta cada vez más rápido a medida que crece. Se aplica en cultivos bacterianos en fase ideal, poblaciones sin depredadores ni escasez de recursos e interés compuesto continuamente.
+            </p>
+            <div class="formula-box">
+              <strong>Tiempo de duplicación ($T_d$):</strong>
+              $$2A_0 = A_0 e^{k T_d} \implies T_d = \frac{\ln(2)}{k}$$
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>3. Decaimiento Desinhibido ($k &lt; 0$)</h3>
+            <p>
+              Ocurre cuando la cantidad disminuye proporcionalmente a lo que queda. Se emplea en desintegración radiactiva, datación por Carbono-14, eliminación de fármacos en sangre y absorción de luz en medios homogéneos.
+            </p>
+            <div class="formula-box">
+              <strong>Vida media o semivida ($T_{1/2}$):</strong>
+              $$\frac{1}{2}A_0 = A_0 e^{k T_{1/2}} \implies T_{1/2} = \frac{\ln(0.5)}{k} = -\frac{\ln(2)}{k}$$
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>4. Estrategia de Resolución en 4 Pasos</h3>
+          <ol style="padding-left: 20px;">
+            <li><strong>Identificar variables y unidades:</strong> Define claramente qué mide $A(t)$, en qué unidad se expresa $t$ y cuál es el valor inicial $A_0$.</li>
+            <li><strong>Determinar la constante $k$:</strong> Sustituye un dato conocido $(t_1, A_1)$ en $A_1 = A_0 e^{k t_1}$ y despeja $k = \frac{1}{t_1}\ln\!\left(\frac{A_1}{A_0}\right)$.</li>
+            <li><strong>Escribir la función particular:</strong> Reemplaza $A_0$ y $k$ en $A(t) = A_0 e^{kt}$ conservando al menos 5 decimales en $k$ durante cálculos intermedios para evitar errores de redondeo.</li>
+            <li><strong>Responder la incógnita:</strong> Evalúa $A(t)$ para hallar una cantidad futura, o aplica $\ln$ en ambos lados para despejar $t$.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ==================== PESTAÑA 2: EJEMPLOS ==================== -->
+      <section id="ejemplos" class="tab-panel" role="tabpanel">
+        <h2 class="section-title">Ejemplos Resueltos Paso a Paso</h2>
+        <p class="section-intro">
+          Analiza cada ejemplo antes de desplegar su solución. Están organizados en tres niveles progresivos de complejidad algebraica y conceptual.
+        </p>
+
+        <!-- NIVEL BÁSICO -->
+        <div class="nivel-header"><span class="nivel-tag">Nivel Básico (1 – 5)</span></div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo B1</span> Una colonia inicia con $N_0 = 400$ bacterias y crece continuamente según $N(t) = 400e^{0.18t}$, donde $t$ está en horas. ¿Cuántas bacterias habrá tras $6$ horas?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Sustituir $t = 6$ directamente en el modelo dado.</p>
+            <p>$$N(6) = 400 e^{0.18(6)} = 400 e^{1.08}$$</p>
+            <p><strong>Paso 2:</strong> Evaluar $e^{1.08} \approx 2.9446795$ y multiplicar por $400$.</p>
+            <p>$$N(6) \approx 400(2.9446795) = 1177.87$$</p>
+            <span class="resultado-final">Respuesta: Aproximadamente 1,178 bacterias.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo B2</span> Una muestra de $80\text{ mg}$ de Yodo-131 decae según $m(t) = 80e^{-0.0866t}$, con $t$ en días. Determina la masa restante después de $10$ días.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Reemplazar $t = 10$ en la ecuación de decaimiento.</p>
+            <p>$$m(10) = 80 e^{-0.0866(10)} = 80 e^{-0.866}$$</p>
+            <p><strong>Paso 2:</strong> Calcular $e^{-0.866} \approx 0.420631$ y multiplicar.</p>
+            <p>$$m(10) \approx 80(0.420631) = 33.65\text{ mg}$$</p>
+            <span class="resultado-final">Respuesta: Quedan 33.65 mg de Yodo-131.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo B3</span> Calcula el tiempo de duplicación de un capital invertido al $6.5\%$ anual compuesto continuamente ($k = 0.065$).</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Plantear $A(t) = 2A_0$ en $A(t) = A_0 e^{0.065t}$.</p>
+            <p>$$2A_0 = A_0 e^{0.065t} \implies 2 = e^{0.065t}$$</p>
+            <p><strong>Paso 2:</strong> Aplicar logaritmo natural en ambos miembros y despejar $t$.</p>
+            <p>$$\ln(2) = 0.065t \implies t = \frac{\ln(2)}{0.065} \approx \frac{0.693147}{0.065} \approx 10.66\text{ años}$$</p>
+            <span class="resultado-final">Respuesta: 10.66 años (aproximadamente 10 años y 8 meses).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo B4</span> El Polonio-210 tiene una vida media de $138$ días. Halla su constante de decaimiento $k$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> En $t = 138$, la cantidad es la mitad de la inicial: $A(138) = 0.5 A_0$.</p>
+            <p>$$0.5 A_0 = A_0 e^{138k} \implies 0.5 = e^{138k}$$</p>
+            <p><strong>Paso 2:</strong> Aplicar logaritmo natural y dividir entre $138$.</p>
+            <p>$$k = \frac{\ln(0.5)}{138} \approx \frac{-0.693147}{138} \approx -0.005023\text{ días}^{-1}$$</p>
+            <span class="resultado-final">Respuesta: k &approx; -0.005023 días⁻¹.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo B5</span> Una población modeleda por $P(t) = 1500e^{0.04t}$ ($t$ en años) alcanza $3000$ individuos. ¿Cuántos años transcurrieron?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Igualar $P(t) = 3000$.</p>
+            <p>$$3000 = 1500 e^{0.04t} \implies 2 = e^{0.04t}$$</p>
+            <p><strong>Paso 2:</strong> Despejar $t$ mediante $\ln$.</p>
+            <p>$$t = \frac{\ln(2)}{0.04} \approx \frac{0.693147}{0.04} \approx 17.33\text{ años}$$</p>
+            <span class="resultado-final">Respuesta: 17.33 años.</span>
+          </div>
+        </div>
+
+        <!-- NIVEL INTERMEDIO -->
+        <div class="nivel-header"><span class="nivel-tag intermedio">Nivel Intermedio (6 – 10)</span></div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo I1</span> Un cultivo inicia con $250$ microorganismos y después de $3$ horas cuenta con $900$. Construye la función $N(t)$ y calcula la población a las $5$ horas.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Con $N_0 = 250$ y $N(3) = 900$, hallar $k$:</p>
+            <p>$$900 = 250 e^{3k} \implies e^{3k} = \frac{900}{250} = 3.6 \implies k = \frac{\ln(3.6)}{3} \approx 0.42698$$</p>
+            <p><strong>Paso 2:</strong> Modelo particular: $N(t) = 250 e^{0.42698t}$.</p>
+            <p><strong>Paso 3:</strong> Evaluar en $t = 5$:</p>
+            <p>$$N(5) = 250 e^{0.42698(5)} = 250(3.6)^{5/3} \approx 250(8.45897) \approx 2115$$</p>
+            <span class="resultado-final">Respuesta: N(t) = 250e^(0.42698t); a las 5 h habrá ~2,115 microorganismos.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo I2</span> Una sustancia radiactiva pierde el $22\%$ de su masa en $15$ días. ¿Cuánto tiempo tardará en reducirse a la décima parte de su masa original?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Si pierde el $22\%$, conserva el $78\%$: $A(15) = 0.78 A_0$.</p>
+            <p>$$0.78 = e^{15k} \implies k = \frac{\ln(0.78)}{15} \approx -0.016564$$</p>
+            <p><strong>Paso 2:</strong> Hallar $t$ para $A(t) = 0.10 A_0$:</p>
+            <p>$$0.10 = e^{kt} \implies t = \frac{\ln(0.10)}{k} = \frac{15\ln(0.10)}{\ln(0.78)} \approx \frac{-34.53878}{-0.24846} \approx 139.01\text{ días}$$</p>
+            <span class="resultado-final">Respuesta: 139.01 días.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo I3</span> La vida media del Carbono-14 es $5730$ años. Un pergamino antiguo conserva el $68\%$ de su Carbono-14 original. Estima la antigüedad del pergamino.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Determinar $k$ usando $T_{1/2} = 5730$:</p>
+            <p>$$k = \frac{\ln(0.5)}{5730} \approx -0.000120968\text{ años}^{-1}$$</p>
+            <p><strong>Paso 2:</strong> Igualar $A(t) = 0.68 A_0$:</p>
+            <p>$$0.68 = e^{kt} \implies t = \frac{\ln(0.68)}{-0.000120968} \approx \frac{-0.385662}{-0.000120968} \approx 3188\text{ años}$$</p>
+            <span class="resultado-final">Respuesta: El pergamino tiene aproximadamente 3,188 años.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo I4</span> La presión atmosférica $P$ (en $\text{kPa}$) disminuye exponencialmente con la altitud $h$ (en $\text{km}$). Si al nivel del mar ($h=0$) es $101.3\text{ kPa}$ y a $5\text{ km}$ es $54.0\text{ kPa}$, calcula la presión en la cima del volcán Tajumulco ($h = 4.22\text{ km}$).</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Hallar $k$ con $P_0 = 101.3$ y $P(5) = 54.0$:</p>
+            <p>$$54.0 = 101.3 e^{5k} \implies k = \frac{\ln(54.0 / 101.3)}{5} \approx -0.12582\text{ km}^{-1}$$</p>
+            <p><strong>Paso 2:</strong> Evaluar en $h = 4.22\text{ km}$:</p>
+            <p>$$P(4.22) = 101.3 e^{-0.12582(4.22)} = 101.3 e^{-0.53096} \approx 59.57\text{ kPa}$$</p>
+            <span class="resultado-final">Respuesta: Aproximadamente 59.57 kPa.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo I5</span> Un paciente recibe $120\text{ mg}$ de un antibiótico cuya concentración en sangre decae exponencialmente con vida media de $4$ horas. ¿Cuántos miligramos quedan tras $11$ horas?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Calcular $k = \frac{\ln(0.5)}{4} \approx -0.173287\text{ h}^{-1}$.</p>
+            <p><strong>Paso 2:</strong> Evaluar $C(11) = 120 e^{-0.173287(11)} = 120 (0.5)^{11/4}$.</p>
+            <p>$$C(11) = 120 (0.148651) \approx 17.84\text{ mg}$$</p>
+            <span class="resultado-final">Respuesta: Quedan 17.84 mg en sangre.</span>
+          </div>
+        </div>
+
+        <!-- NIVEL AVANZADO -->
+        <div class="nivel-header"><span class="nivel-tag avanzado">Nivel Avanzado (11 – 15)</span></div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo A1</span> <strong>(Población inicial desconocida)</strong> Un cultivo bacteriano que crece desinhibidamente tiene $1,800$ células a las $2$ horas y $6,075$ células a las $5$ horas. Halla la población inicial $N_0$ y el tiempo de duplicación.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Formar un sistema con las dos condiciones y dividir ambas ecuaciones para eliminar $N_0$:</p>
+            <p>$$\frac{N(5)}{N(2)} = \frac{N_0 e^{5k}}{N_0 e^{2k}} \implies \frac{6075}{1800} = e^{3k} \implies 3.375 = e^{3k}$$</p>
+            <p><strong>Paso 2:</strong> Despejar $k$ (notando que $3.375 = 1.5^3$):</p>
+            <p>$$3k = \ln(3.375) \implies k = \ln(1.5) \approx 0.405465\text{ h}^{-1}$$</p>
+            <p><strong>Paso 3:</strong> Sustituir $k$ en $N(2) = 1800$:</p>
+            <p>$$1800 = N_0 e^{2\ln(1.5)} = N_0 (1.5)^2 = 2.25 N_0 \implies N_0 = \frac{1800}{2.25} = 800\text{ células}$$</p>
+            <p><strong>Paso 4:</strong> Tiempo de duplicación: $T_d = \frac{\ln(2)}{\ln(1.5)} \approx 1.71\text{ horas}$.</p>
+            <span class="resultado-final">Respuesta: N₀ = 800 células; Td &approx; 1.71 horas.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo A2</span> <strong>(Igualación de dos poblaciones)</strong> La especie A inicia con $500$ individuos y crece con $k_A = 0.08\text{ años}^{-1}$. La especie B inicia con $2,400$ individuos y decae con $k_B = -0.05\text{ años}^{-1}$. ¿En qué tiempo $t$ ambas poblaciones tendrán exactamente el mismo tamaño?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Igualar ambos modelos $P_A(t) = P_B(t)$:</p>
+            <p>$$500 e^{0.08t} = 2400 e^{-0.05t}$$</p>
+            <p><strong>Paso 2:</strong> Agrupar potencias de $e$ en el lado izquierdo y constantes en el derecho:</p>
+            <p>$$\frac{e^{0.08t}}{e^{-0.05t}} = \frac{2400}{500} \implies e^{0.13t} = 4.8$$</p>
+            <p><strong>Paso 3:</strong> Aplicar $\ln$ y despejar $t$:</p>
+            <p>$$0.13t = \ln(4.8) \implies t = \frac{\ln(4.8)}{0.13} \approx \frac{1.568616}{0.13} \approx 12.07\text{ años}$$</p>
+            <p><em>Verificación:</em> $P_A(12.07) \approx 500 e^{0.9653} \approx 1313$; $P_B(12.07) \approx 2400 e^{-0.6033} \approx 1313$.</p>
+            <span class="resultado-final">Respuesta: A los 12.07 años (con ~1,313 individuos cada especie).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo A3</span> <strong>(Mezcla de dos isótopos radiactivos)</strong> Una muestra contiene inicialmente $40\text{ mg}$ del isótopo X ($T_{1/2} = 6\text{ h}$) y $60\text{ mg}$ del isótopo Y ($T_{1/2} = 12\text{ h}$). ¿Qué porcentaje de la masa total inicial permanece después de $12$ horas?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Masa total inicial: $M_0 = 40 + 60 = 100\text{ mg}$.</p>
+            <p><strong>Paso 2:</strong> Constantes de decaimiento: $k_X = \frac{\ln(0.5)}{6}$ y $k_Y = \frac{\ln(0.5)}{12}$.</p>
+            <p><strong>Paso 3:</strong> Evaluar cada componente en $t = 12\text{ h}$:</p>
+            <p>$$M_X(12) = 40 e^{12 \cdot \frac{\ln(0.5)}{6}} = 40(0.5)^2 = 10\text{ mg}$$</p>
+            <p>$$M_Y(12) = 60 e^{12 \cdot \frac{\ln(0.5)}{12}} = 60(0.5)^1 = 30\text{ mg}$$</p>
+            <p><strong>Paso 4:</strong> Masa total a las $12\text{ h}$: $10 + 30 = 40\text{ mg}$, que equivale al $\frac{40}{100} = 40\%$ de la masa inicial.</p>
+            <span class="resultado-final">Respuesta: Permanece el 40% (40 mg) de la masa total inicial.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo A4</span> <strong>(Crecimiento con perturbación intermedia)</strong> Una colonia inicia con $300$ bacterias y se duplica cada $2$ horas. Al cumplirse exactamente $4$ horas, se extrae el $25\%$ de la población existente y el resto continúa creciendo con la misma tasa $k$. ¿Cuántas bacterias habrá a las $7$ horas desde el inicio?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Tasa de crecimiento: $k = \frac{\ln(2)}{2}$.</p>
+            <p><strong>Paso 2:</strong> Población justo antes de la extracción en $t = 4\text{ h}$:</p>
+            <p>$$N(4^-) = 300 e^{4 \cdot \frac{\ln(2)}{2}} = 300(2)^2 = 1200\text{ bacterias}$$</p>
+            <p><strong>Paso 3:</strong> Tras extraer el $25\%$, queda el $75\%$ como nuevo valor inicial para los $3$ horas restantes ($t' = 7 - 4 = 3$):</p>
+            <p>$$N(4^+) = 0.75(1200) = 900\text{ bacterias}$$</p>
+            <p><strong>Paso 4:</strong> Evolución durante $3$ horas más:</p>
+            <p>$$N(7) = 900 e^{3 \cdot \frac{\ln(2)}{2}} = 900(2)^{1.5} \approx 900(2.828427) \approx 2546\text{ bacterias}$$</p>
+            <span class="resultado-final">Respuesta: Aproximadamente 2,546 bacterias.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejemplo A5</span> <strong>(Tasa de cambio instantánea y relación lineal logarítmica)</strong> Se sabe que $\ln(A(t)) = 5.2983 - 0.14t$. Determina: a) el valor inicial $A_0$, b) el tiempo para que $A(t)$ disminuya un $80\%$, y c) la tasa de cambio instantánea $\frac{dA}{dt} = k A(t)$ en $t = 5$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar procedimiento</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1 (a):</strong> Exponenciar ambos lados: $A(t) = e^{5.2983 - 0.14t} = e^{5.2983} e^{-0.14t}$. Como $e^{5.2983} \approx 200$, se tiene $A_0 = 200$ y $k = -0.14$.</p>
+            <p><strong>Paso 2 (b):</strong> Disminuir un $80\%$ significa conservar el $20\%$ ($A(t) = 0.20 A_0$):</p>
+            <p>$$0.20 = e^{-0.14t} \implies t = \frac{\ln(0.20)}{-0.14} \approx \frac{-1.609438}{-0.14} \approx 11.50\text{ unidades de tiempo}$$</p>
+            <p><strong>Paso 3 (c):</strong> Evaluar $A(5) = 200 e^{-0.14(5)} = 200 e^{-0.70} \approx 99.317$. Luego:</p>
+            <p>$$\left.\frac{dA}{dt}\right|_{t=5} = k \cdot A(5) = (-0.14)(99.317) \approx -13.90\text{ unidades/tiempo}$$</p>
+            <span class="resultado-final">Respuesta: a) A₀ = 200; b) t &approx; 11.50; c) dA/dt &approx; -13.90.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PESTAÑA 3: EJERCICIOS ==================== -->
+      <section id="ejercicios" class="tab-panel" role="tabpanel">
+        <h2 class="section-title">Ejercicios Prácticos Progresivos</h2>
+        <p class="section-intro">
+          Resuelve los siguientes problemas en tu cuaderno de trabajo antes de verificar tus resultados. Presta especial atención a la coherencia de unidades de tiempo.
+        </p>
+
+        <!-- BÁSICOS -->
+        <div class="nivel-header"><span class="nivel-tag">Nivel Básico (1 – 5)</span></div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 1</span> Una población de levaduras sigue la ley $P(t) = 650e^{0.24t}$, donde $t$ se mide en horas. Calcula la población al cabo de $4.5$ horas.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$P(4.5) = 650 e^{0.24(4.5)} = 650 e^{1.08} \approx 650(2.94468) \approx 1914.04$.</p>
+            <span class="resultado-final">Resultado: ~1,914 levaduras.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 2</span> La intensidad de luz $I(x)$ (en lúmenes) que penetra en un lago disminuye con la profundidad $x$ (en metros) según $I(x) = 1200e^{-0.32x}$. ¿Qué intensidad llega a $7\text{ m}$ de profundidad?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$I(7) = 1200 e^{-0.32(7)} = 1200 e^{-2.24} \approx 1200(0.106459) \approx 127.75\text{ lúmenes}$.</p>
+            <span class="resultado-final">Resultado: 127.75 lúmenes.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 3</span> Un fondo universitario crece continuamente a razón del $5.2\%$ anual. ¿Cuántos años necesita para triplicar su valor inicial?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$3A_0 = A_0 e^{0.052t} \implies t = \frac{\ln(3)}{0.052} \approx \frac{1.098612}{0.052} \approx 21.13\text{ años}$.</p>
+            <span class="resultado-final">Resultado: 21.13 años.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 4</span> El Tecnecio-99m utilizado en medicina nuclear tiene una vida media de $6$ horas. Encuentra su constante $k$ de decaimiento por hora.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$k = \frac{\ln(0.5)}{6} \approx -0.115525\text{ h}^{-1}$.</p>
+            <span class="resultado-final">Resultado: k &approx; -0.115525 h⁻¹.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 5</span> Si $M(t) = 500e^{-0.035t}$ representa la masa (en gramos) de un compuesto químico tras $t$ minutos, ¿en qué minuto quedarán $125\text{ gramos}$?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$125 = 500 e^{-0.035t} \implies 0.25 = e^{-0.035t} \implies t = \frac{\ln(0.25)}{-0.035} \approx 39.61\text{ minutos}$.</p>
+            <span class="resultado-final">Resultado: A los 39.61 minutos.</span>
+          </div>
+        </div>
+
+        <!-- INTERMEDIOS -->
+        <div class="nivel-header"><span class="nivel-tag intermedio">Nivel Intermedio (6 – 10)</span></div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 6</span> Una población de peces en un estanque experimental pasa de $320$ a $560$ ejemplares en $4$ meses bajo crecimiento desinhibido. Predice la población al cumplir $1\text{ año}$ ($12$ meses).</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$k = \frac{\ln(560/320)}{4} = \frac{\ln(1.75)}{4} \approx 0.139904$. Luego $P(12) = 320(1.75)^3 = 320(5.359375) = 1715$.</p>
+            <span class="resultado-final">Resultado: 1,715 peces.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 7</span> Un hueso fósil presenta una actividad de Carbono-14 equivalente al $38\%$ de la de un organismo vivo. Usando $T_{1/2} = 5730\text{ años}$, determina su edad aproximada.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$t = 5730 \cdot \frac{\ln(0.38)}{\ln(0.5)} \approx 5730 \cdot \frac{-0.967584}{-0.693147} \approx 7999\text{ años}$.</p>
+            <span class="resultado-final">Resultado: Aproximadamente 7,999 años.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 8</span> Un capacitor se descarga a través de una resistencia según $V(t) = V_0 e^{-t/(RC)}$. Si el voltaje cae de $24\text{ V}$ a $8.83\text{ V}$ en $0.5\text{ segundos}$, calcula la constante de tiempo $\tau = RC$ y el voltaje en $t = 1.2\text{ s}$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$8.83 = 24 e^{-0.5/\tau} \implies -\frac{0.5}{\tau} = \ln\!\left(\frac{8.83}{24}\right) \approx -1.0000 \implies \tau \approx 0.50\text{ s}$. En $t = 1.2\text{ s}$: $V(1.2) = 24 e^{-1.2/0.50} = 24 e^{-2.4} \approx 2.18\text{ V}$.</p>
+            <span class="resultado-final">Resultado: &tau; &approx; 0.50 s; V(1.2) &approx; 2.18 V.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 9</span> Una sustancia radiactiva reduce su masa en un $15\%$ cada $8$ horas. ¿Cuál es su vida media en horas?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$0.85 = e^{8k} \implies k = \frac{\ln(0.85)}{8} \approx -0.020315\text{ h}^{-1}$. Vida media: $T_{1/2} = \frac{\ln(0.5)}{k} \approx 34.12\text{ horas}$.</p>
+            <span class="resultado-final">Resultado: 34.12 horas.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 10</span> ¿Qué tasa anual continua $k$ (en porcentaje) permite que una inversión aumente un $60\%$ en exactamente $6$ años?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$1.60 A_0 = A_0 e^{6k} \implies k = \frac{\ln(1.60)}{6} \approx 0.078334 \implies 7.83\%$.</p>
+            <span class="resultado-final">Resultado: 7.83% anual continuo.</span>
+          </div>
+        </div>
+
+        <!-- AVANZADOS -->
+        <div class="nivel-header"><span class="nivel-tag avanzado">Nivel Avanzado (11 – 15)</span></div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 11</span> En un estudio microbiológico, a las $3$ horas hay $1,450$ bacterias y a las $8$ horas hay $11,005$ bacterias. Determina la población inicial $N_0$ y el instante en que la población alcanzó las $5,000$ bacterias.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$e^{5k} = \frac{11005}{1450} \approx 7.589655 \implies k \approx 0.40535\text{ h}^{-1}$. Luego $N_0 = 1450 e^{-3(0.40535)} \approx 430\text{ bacterias}$. Para $N(t) = 5000$: $t = \frac{\ln(5000/430)}{0.40535} \approx 6.05\text{ horas}$.</p>
+            <span class="resultado-final">Resultado: N₀ &approx; 430 bacterias; alcanza 5,000 a las 6.05 horas.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 12</span> Dos sustancias radiactivas A y B inician con masas $M_A(0) = 180\text{ g}$ ($T_{1/2} = 5\text{ días}$) y $M_B(0) = 45\text{ g}$ ($T_{1/2} = 15\text{ días}$). Calcula después de cuántos días ambas muestras tendrán exactamente la misma masa.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$180 (0.5)^{t/5} = 45 (0.5)^{t/15} \implies 4 = (0.5)^{\frac{t}{15} - \frac{t}{5}} = (0.5)^{-2t/15} = 2^{2t/15}$. Como $4 = 2^2$, se tiene $\frac{2t}{15} = 2 \implies t = 15\text{ días}$.</p>
+            <span class="resultado-final">Resultado: Exactamente a los 15 días (ambas tendrán 22.5 g).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 13</span> Una ciudad crece exponencialmente a razón de $2.8\%$ anual. Si en el año 2020 tenía $140,000$ habitantes, ¿en qué año superará por primera vez los $250,000$ habitantes?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>$250000 = 140000 e^{0.028t} \implies t = \frac{\ln(25/14)}{0.028} \approx \frac{0.579818}{0.028} \approx 20.71\text{ años}$. Sumando a 2020: $2020 + 20.71 = 2040.71$.</p>
+            <span class="resultado-final">Resultado: Durante el año 2040.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 14</span> Una solución química se filtra en dos etapas idénticas sucesivas; cada etapa reduce la concentración de impurezas de forma exponencial con constante $k = -0.45\text{ min}^{-1}$. Si la primera etapa dura $3\text{ min}$ y la segunda $2\text{ min}$, ¿qué fracción de la impureza original sobrevive al proceso completo?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>Tras etapa 1: $C_1 = C_0 e^{-0.45(3)}$. Tras etapa 2: $C_2 = C_1 e^{-0.45(2)} = C_0 e^{-0.45(5)} = C_0 e^{-2.25} \approx 0.1054 C_0$.</p>
+            <span class="resultado-final">Resultado: Sobrevive el 10.54% (fracción 0.1054) de la impureza original.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Ejercicio 15</span> Demuestra algebraicamente que si una cantidad $A(t) = A_0 e^{kt}$ ($k &gt; 0$) tarda un tiempo $T$ en multiplicarse por un factor $r &gt; 1$, entonces tardará $3T$ en multiplicarse por $r^3$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Ver respuesta y verificación</button>
+          <div class="solucion-box">
+            <p>Por hipótesis: $A(T) = r A_0 \implies A_0 e^{kT} = r A_0 \implies e^{kT} = r$. Evaluando en $t = 3T$: $A(3T) = A_0 e^{k(3T)} = A_0 (e^{kT})^3 = A_0 r^3$. Q.E.D.</p>
+            <span class="resultado-final">Demostración verificada mediante propiedades de exponentes.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PESTAÑA 4: REFLEXIÓN ==================== -->
+      <section id="reflexion" class="tab-panel" role="tabpanel">
+        <h2 class="section-title">Preguntas de Reflexión Crítica</h2>
+        <p class="section-intro">
+          Discute y argumenta las siguientes cuestiones conceptuales. No basta con un cálculo numérico; justifica matemáticamente y desde el contexto real.
+        </p>
+
+        <div class="reflexion-card">
+          <h4>1. Límites de validez del modelo desinhibido en la naturaleza</h4>
+          <p>
+            ¿Por qué el modelo $P(t) = P_0 e^{kt}$ ($k &gt; 0$) describe con alta precisión las primeras horas de un cultivo bacteriano en laboratorio, pero falla al predecir el tamaño de la colonia después de varios días o semanas? ¿Qué factores físicos o biológicos rompen el supuesto de proporcionalidad constante?
+          </p>
+          <div class="pista-reflexion">Enfoque de análisis: Comportamiento asintótico cuando $t \to \infty$ frente a agotamiento de nutrientes, espacio físico y acumulación de desechos.</div>
+        </div>
+
+        <div class="reflexion-card">
+          <h4>2. Independencia respecto al valor inicial $A_0$</h4>
+          <p>
+            Tanto el tiempo de duplicación $T_d = \frac{\ln(2)}{k}$ como la vida media $T_{1/2} = -\frac{\ln(2)}{k}$ no dependen de $A_0$. Explica con tus propias palabras qué significa esto para una muestra de $1\text{ tonelada}$ de Uranio frente a $1\text{ gramo}$ del mismo isótopo.
+          </p>
+          <div class="pista-reflexion">Enfoque de análisis: Compara la cantidad absoluta desintegrada por unidad de tiempo frente a la proporción relativa que decae.</div>
+        </div>
+
+        <div class="reflexion-card">
+          <h4>3. Diferencia entre tasa nominal discreta y tasa continua $k$</h4>
+          <p>
+            Si un banco ofrece una tasa del $10\%$ anual compuesto una vez al año ($A = A_0(1.10)^t$) y otro ofrece una tasa continua $k = 0.10$ ($A = A_0 e^{0.10t}$), ¿cuál genera mayor rendimiento y por qué? Relaciona tu argumento con el límite $\lim_{n \to \infty}\left(1 + \frac{r}{n}\right)^n = e^r$.
+          </p>
+          <div class="pista-reflexion">Enfoque de análisis: Compara $1.10$ con $e^{0.10} \approx 1.10517$ tras un año.</div>
+        </div>
+
+        <div class="reflexion-card">
+          <h4>4. Sensibilidad a errores de redondeo en $k$</h4>
+          <p>
+            Supón que al estudiar un fenómeno de $50$ años redondeas $k = 0.138629$ a $k \approx 0.14$. ¿Por qué un cambio aparentemente pequeño de $0.001371$ en el exponente produce una desviación porcentual tan grande en $A(50)$?
+          </p>
+          <div class="pista-reflexion">Enfoque de análisis: Evalúa el factor de error $e^{\Delta k \cdot t} = e^{0.001371 \times 50}$.</div>
+        </div>
+      </section>
+
+      <!-- ==================== PESTAÑA 5: EVALUACIÓN ==================== -->
+      <section id="evaluacion" class="tab-panel" role="tabpanel">
+        <h2 class="section-title">Evaluación Formativa de Comprobación</h2>
+        <p class="section-intro">
+          Resuelve los 6 reactivos de comprobación (refuerzo conceptual y aplicación). Luego despliega cada solución paso a paso para autoevaluar tu desempeño.
+        </p>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Reactivo 1 (Conceptual)</span> Si una función exponencial cumple $f(t+4) = 3f(t)$ para todo $t \ge 0$, ¿cuál es el valor exacto de su constante de crecimiento continuo $k$?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar / Ocultar solución</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Sustituir $f(t) = A_0 e^{kt}$ en $f(t+4) = 3f(t)$:</p>
+            <p>$$A_0 e^{k(t+4)} = 3 A_0 e^{kt} \implies e^{kt} \cdot e^{4k} = 3 e^{kt}$$</p>
+            <p><strong>Paso 2:</strong> Simplificar $A_0 e^{kt} \neq 0$ en ambos lados:</p>
+            <p>$$e^{4k} = 3 \implies 4k = \ln(3) \implies k = \frac{\ln(3)}{4} \approx 0.27465$$</p>
+            <span class="resultado-final">Respuesta: k = ln(3)/4 &approx; 0.27465.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Reactivo 2 (Conceptual)</span> Determina si la siguiente afirmación es verdadera o falsa y justifica: <em>"En un proceso de decaimiento desinhibido con vida media de $10\text{ días}$, al cabo de $20\text{ días}$ la sustancia desaparece por completo."</em></div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar / Ocultar solución</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> La afirmación es <strong>FALSA</strong>.</p>
+            <p><strong>Paso 2:</strong> En los primeros $10\text{ días}$ queda $\frac{1}{2}A_0$. En los siguientes $10\text{ días}$ (total $20\text{ días}$) decae la mitad de lo que quedaba: $\frac{1}{2}\left(\frac{1}{2}A_0\right) = \frac{1}{4}A_0 = 25\%$.</p>
+            <p><strong>Paso 3:</strong> Matemáticamente, $A(t) = A_0 e^{kt} &gt; 0$ para todo $t$ finito; el eje horizontal $A = 0$ es una asíntota horizontal.</p>
+            <span class="resultado-final">Respuesta: Falsa; queda el 25% de la cantidad inicial.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Reactivo 3 (Aplicación)</span> Una población de aves en una reserva protegida aumentó de $420$ a $630$ individuos en $3$ años. Si continúa el mismo ritmo desinhibido, ¿cuántos años adicionales (contados desde el año 3) tardará en llegar a $1,260$ aves?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar / Ocultar solución</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Hallar $k$ con $P_0 = 420$ y $P(3) = 630$:</p>
+            <p>$$k = \frac{\ln(630/420)}{3} = \frac{\ln(1.5)}{3} \approx 0.135155\text{ años}^{-1}$$</p>
+            <p><strong>Paso 2:</strong> Observa que pasar de $630$ a $1,260$ es exactamente duplicar la población existente en el año 3:</p>
+            <p>$$t_{\text{adicional}} = T_d = \frac{\ln(2)}{k} = \frac{3\ln(2)}{\ln(1.5)} \approx 5.13\text{ años}$$</p>
+            <span class="resultado-final">Respuesta: 5.13 años adicionales (en el año 8.13 desde el inicio).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Reactivo 4 (Aplicación)</span> El Radón-222 es un gas radiactivo con vida media de $3.82\text{ días}$. Si un sótano cerrado contiene inicialmente $16.0\text{ picocurios/L}$ y no entra más gas, ¿cuántos días deben pasar para que el nivel baje al límite recomendado de $4.0\text{ picocurios/L}$?</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar / Ocultar solución</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Notar que bajar de $16.0$ a $4.0$ implica reducirse a $\frac{4.0}{16.0} = \frac{1}{4} = \left(\frac{1}{2}\right)^2$.</p>
+            <p><strong>Paso 2:</strong> Como equivale exactamente a dos vidas medias:</p>
+            <p>$$t = 2 \times 3.82\text{ días} = 7.64\text{ días}$$</p>
+            <p><em>Comprobación con fórmula:</em> $k = \frac{\ln(0.5)}{3.82} \approx -0.181452$; $t = \frac{\ln(4/16)}{-0.181452} = 7.64\text{ días}$.</p>
+            <span class="resultado-final">Respuesta: 7.64 días.</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Reactivo 5 (Aplicación Integrada)</span> Un arqueólogo analiza madera carbonizada de un sitio antiguo. La proporción de Carbono-14 medida es $0.545$ respecto a una muestra moderna. Calcula la antigüedad de la muestra ($T_{1/2} = 5730\text{ años}$) y determina en qué siglo aproximado ocurrió el evento respecto al año 2026.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar / Ocultar solución</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Calcular $k = \frac{\ln(0.5)}{5730} \approx -0.000120968\text{ años}^{-1}$.</p>
+            <p><strong>Paso 2:</strong> Despejar $t$ para $\frac{A(t)}{A_0} = 0.545$:</p>
+            <p>$$t = \frac{\ln(0.545)}{-0.000120968} \approx \frac{-0.606969}{-0.000120968} \approx 5018\text{ años}$$</p>
+            <p><strong>Paso 3:</strong> Año aproximado del evento: $2026 - 5018 = -2992$, es decir, alrededor del año $2992\text{ a. C.}$ (siglo XXX a. C.).</p>
+            <span class="resultado-final">Respuesta: Antigüedad de ~5,018 años (aprox. 2992 a. C.).</span>
+          </div>
+        </div>
+
+        <div class="item-card">
+          <div class="item-enunciado"><span class="item-numero">Reactivo 6 (Síntesis)</span> Una bacteria se reproduce desinhibidamente: a las $4\text{ horas}$ hay $2,000$ individuos y a las $7\text{ horas}$ hay $16,000$ individuos. Halla el modelo $N(t) = N_0 e^{kt}$ y calcula cuántas bacterias había en $t = 0$.</div>
+          <button class="btn-solucion" onclick="toggleSolucion(this)">Mostrar / Ocultar solución</button>
+          <div class="solucion-box">
+            <p><strong>Paso 1:</strong> Dividir $N(7)$ entre $N(4)$:</p>
+            <p>$$\frac{16000}{2000} = \frac{N_0 e^{7k}}{N_0 e^{4k}} \implies 8 = e^{3k} \implies 2^3 = e^{3k} \implies k = \ln(2) \approx 0.693147\text{ h}^{-1}$$</p>
+            <p><strong>Paso 2:</strong> Sustituir $k = \ln(2)$ en $N(4) = 2000$:</p>
+            <p>$$2000 = N_0 e^{4\ln(2)} = N_0 (2^4) = 16 N_0 \implies N_0 = \frac{2000}{16} = 125\text{ bacterias}$$</p>
+            <p><strong>Paso 3:</strong> Modelo completo: $N(t) = 125 e^{\ln(2)t} \approx 125 e^{0.69315t}$.</p>
+            <span class="resultado-final">Respuesta: N₀ = 125 bacterias; N(t) = 125e^(0.69315t).</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Navegación Inferior entre Pestañas -->
+    <footer class="footer-nav">
+      <button class="btn-nav-step" id="btnPrev" type="button" onclick="cambiarPaso(-1)" disabled>&larr; Sección anterior</button>
+      <span class="progreso-texto" id="progresoTexto">Sección 1 de 5: Teoría</span>
+      <button class="btn-nav-step" id="btnNext" type="button" onclick="cambiarPaso(1)">Siguiente sección &rarr;</button>
+    </footer>
+  </div>
+
+  <script>
+    const ordenPestanas = ['teoria', 'ejemplos', 'ejercicios', 'reflexion', 'evaluacion'];
+    const nombresPestanas = [
+      'Sección 1 de 5: Teoría',
+      'Sección 2 de 5: Ejemplos',
+      'Sección 3 de 5: Ejercicios',
+      'Sección 4 de 5: Reflexión',
+      'Sección 5 de 5: Evaluación'
+    ];
+    let indiceActual = 0;
+
+    function activarPestana(idTab) {
+      const botones = document.querySelectorAll('.tab-btn');
+      const paneles = document.querySelectorAll('.tab-panel');
+
+      botones.forEach((btn) => {
+        const esActiva = btn.dataset.tab === idTab;
+        btn.classList.toggle('active', esActiva);
+        btn.setAttribute('aria-selected', esActiva ? 'true' : 'false');
+      });
+
+      paneles.forEach((panel) => {
+        panel.classList.toggle('active', panel.id === idTab);
+      });
+
+      indiceActual = ordenPestanas.indexOf(idTab);
+      document.getElementById('btnPrev').disabled = indiceActual === 0;
+      document.getElementById('btnNext').disabled = indiceActual === ordenPestanas.length - 1;
+      document.getElementById('progresoTexto').textContent = nombresPestanas[indiceActual];
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => activarPestana(btn.dataset.tab));
+    });
+
+    function cambiarPaso(delta) {
+      const nuevoIndice = indiceActual + delta;
+      if (nuevoIndice >= 0 && nuevoIndice < ordenPestanas.length) {
+        activarPestana(ordenPestanas[nuevoIndice]);
+        document.getElementById('pizarra').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleSolucion(boton) {
+      const caja = boton.nextElementSibling;
+      const visible = caja.classList.toggle('visible');
+      if (boton.textContent.includes('procedimiento')) {
+        boton.textContent = visible ? 'Ocultar procedimiento' : 'Mostrar procedimiento';
+      } else if (boton.textContent.includes('respuesta')) {
+        boton.textContent = visible ? 'Ocultar respuesta' : 'Ver respuesta y verificación';
+      } else {
+        boton.textContent = visible ? 'Ocultar solución' : 'Mostrar / Ocultar solución';
+      }
+    }
+
+    function togglePantallaCompleta() {
+      const pizarra = document.getElementById('pizarra');
+      const btn = document.getElementById('btnFullscreen');
+      if (!document.fullscreenElement) {
+        pizarra.requestFullscreen().then(() => {
+          btn.innerHTML = '&#x2715; Salir de pantalla completa';
+        }).catch(() => {
+          alert('Tu navegador o iframe bloqueó el modo pantalla completa. Asegúrate de incluir allowfullscreen en la etiqueta iframe de Canvas.');
+        });
+      } else {
+        document.exitFullscreen().then(() => {
+          btn.innerHTML = '&#x26F6; Pantalla completa';
+        });
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const btn = document.getElementById('btnFullscreen');
+      if (!document.fullscreenElement) {
+        btn.innerHTML = '&#x26F6; Pantalla completa';
+      }
+    });
+  </script>
+</body>
+</html>
